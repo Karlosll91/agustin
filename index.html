@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Bautizo de Agustín · Almuerzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, agradecido y sereno, como una tarjeta de bautizo
+   IDEA: la tarjeta impresa del bautizo: azul bebé, nubes, paloma y detalles dorados
+   PICTURE: cabecera con cielo, nubes y una paloma con ramita; luego la propia lista
+   COLOUR and TYPE: azul bebé dominante, blanco, azul profundo para texto, dorado suave de acento; Great Vibes + Cormorant + Nunito
+   LAYOUT: una columna tranquila, pasos breves, platos en filas amplias, bebidas en rejilla, cierre con nombre y compartir */
+:root{color-scheme:light;--bg:#f4faff;--sky:#cfe9f9;--baby:#a9d6f2;--blue:#5aa6d6;--deep:#24506e;--ink:#203a4f;--soft:#5b7488;
+--line:#dcebf5;--card:#fff;--gold:#c8a45a;--goldsoft:#f6efdf;--chip:#f1f8fd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:linear-gradient(180deg,#bfe2f7 0%,#dff1fb 70%,var(--bg) 100%);position:relative;overflow:hidden;text-align:center}
+header .sky{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;z-index:1;padding-top:30px;padding-bottom:34px}
+.dove{width:220px;height:150px;display:block;margin:0 auto 4px;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.kicker{font:600 20px/1.2 'Cormorant Garamond',serif;color:var(--deep);margin:0}
+.name{font:400 clamp(46px,11vw,70px)/1.05 'Great Vibes',cursive;color:var(--deep);margin:2px 0 4px}
+.thanks{font:600 clamp(26px,5vw,32px)/1.15 'Cormorant Garamond',serif;margin:0 auto;max-width:22ch;text-wrap:balance;color:var(--ink)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;color:var(--gold)}
+.orn i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.how{margin:22px auto 0;max-width:470px;text-align:left;color:var(--ink)}
+.how p{margin:0 0 6px;font:700 20px/1.2 'Cormorant Garamond',serif;color:var(--deep);text-align:center}
+.steps{margin:0;padding:0 0 0 22px;font-size:16px}
+.steps li{padding-left:4px;margin:4px 0}
+.steps li::marker{color:var(--gold);font:700 18px 'Cormorant Garamond',serif}
+h2{font:700 30px/1.1 'Cormorant Garamond',serif;color:var(--deep);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+section.band{padding-top:30px;padding-bottom:6px}
+.group{display:grid;gap:10px}
+.group+.group{margin-top:24px;padding-top:24px;border-top:1px dashed var(--baby)}
+.drinks .group{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{background:var(--card);border-radius:16px;border:2px solid var(--line);transition:border-color .15s,box-shadow .15s}
+.card.sel{border-color:var(--blue);box-shadow:0 6px 18px rgba(90,166,214,.22)}
+.pick{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;padding:16px;cursor:pointer;border-radius:14px;min-height:56px;align-items:start}
+.pick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--baby);margin-top:2px;display:grid;place-items:center;background:#fff}
+.sel .dot{background:var(--blue);border-color:var(--blue)}
+.sel .dot::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.nm{font:700 22px/1.15 'Cormorant Garamond',serif;display:block;color:var(--deep)}
+.desc{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.drinks .pick{padding:14px;align-items:center}
+.drinks .nm{font-size:20px}
+.card.none{border-style:dashed;background:var(--chip)}
+.opts{display:none;padding:0 16px 16px 56px}
+.sel .opts{display:block}
+.opt{margin-top:12px}
+.opt b{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.opt b.miss{color:#b5462f}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px/1.2 Nunito,sans-serif;color:var(--ink);background:var(--chip);border:2px solid var(--line);border-radius:99px;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+#final{background:linear-gradient(180deg,var(--sky),#b9def5);margin-top:40px;padding:40px 0 56px;border-top:3px solid #fff}
+.sum{background:#fff;border-radius:16px;padding:6px 18px;margin-bottom:22px;border:1px solid #fff;box-shadow:0 4px 14px rgba(36,80,110,.08)}
+.row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;padding:13px 0;align-items:start}
+.row+.row{border-top:1px solid var(--line)}
+.row>span:first-child{font:700 18px/1.3 'Cormorant Garamond',serif;color:var(--soft)}
+.row strong{display:block;font-weight:700}
+.row small{display:block;font-size:14px;color:var(--soft)}
+.row small.warn{color:#b5462f}
+.row a{color:var(--deep);font-size:14px;font-weight:600;text-underline-offset:3px}
+.empty{color:var(--soft);font-style:italic}
+label{display:block;font:700 22px/1.2 'Cormorant Garamond',serif;margin-bottom:8px;color:var(--deep)}
+input{width:100%;font:600 17px Nunito,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid #fff;background:#fff;color:var(--ink);min-height:52px}
+input:focus{outline:none;border-color:var(--gold)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 18px/1 Nunito,sans-serif;text-decoration:none;border:0;border-radius:14px;padding:16px 22px;min-height:56px;cursor:pointer;text-align:center}
+.share{background:var(--deep);color:#fff;flex:1 1 100%;font-size:20px}
+.sec{background:#fff;color:var(--deep);border:2px solid #fff;flex:1 1 160px;font-size:16px}
+.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#msg{min-height:24px;margin:12px 0 0;font-size:15px;font-weight:600;color:var(--deep)}
+#msg.err{color:#b5462f}
+pre{white-space:pre-wrap;font:15px/1.5 Nunito,sans-serif;background:rgba(255,255,255,.7);border-radius:14px;padding:14px 16px;margin:16px 0 0;color:var(--ink)}
+footer{text-align:center;padding:26px 16px 30px;color:var(--deep);font:600 18px/1.3 'Cormorant Garamond',serif;background:#b9def5}
+footer span{font:400 30px 'Great Vibes',cursive;display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(36,80,110,.1);z-index:5;transition:transform .2s}
+.bar.hide{transform:translateY(110%)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.pills{display:flex;gap:8px;flex:1}
+.pill{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;color:var(--deep);background:#fff;border:2px dashed var(--blue);white-space:nowrap;overflow:hidden}
+.pill span{overflow:hidden;text-overflow:ellipsis}
+.pill.ok{border:2px solid #9cc9a6;background:#eaf6ec;color:#2f6b3c}
+.pill.ok::before{content:"✓";flex:none}
+.pill.part{border:2px solid #e7b9ab;background:#fdf1ec;color:#9c3f26}
+.pill:focus-visible,.bar .go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar .go{flex:none;display:flex;align-items:center;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:12px;min-height:44px;font-size:14px}
+main{padding-bottom:30px}
+@media(max-width:600px){.opts{padding-left:16px}.drinks .group{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drinks .pick{grid-template-columns:22px minmax(0,1fr);gap:8px;padding:12px}.drinks .dot{width:20px;height:20px}.drinks .nm{font-size:18px}.drinks .opts{padding:0 12px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><g id="cl"><ellipse cx="0" cy="0" rx="40" ry="14" fill="#fff"/><circle cx="-14" cy="-8" r="15" fill="#fff"/><circle cx="10" cy="-12" r="19" fill="#fff"/></g></defs>
+    <use href="#cl" transform="translate(40 60) scale(.9)" opacity=".8"/>
+    <use href="#cl" transform="translate(360 48) scale(1.1)" opacity=".85"/>
+    <use href="#cl" transform="translate(330 190) scale(.7)" opacity=".6"/>
+    <use href="#cl" transform="translate(60 210) scale(.6)" opacity=".55"/>
+    <g fill="#c8a45a" opacity=".55"><circle cx="90" cy="30" r="1.6"/><circle cx="300" cy="110" r="1.4"/><circle cx="120" cy="150" r="1.2"/><circle cx="270" cy="22" r="1.8"/><circle cx="20" cy="130" r="1.2"/><circle cx="385" cy="130" r="1.5"/></g>
+  </svg>
+  <div class="wrap">
+    <svg class="dove" viewBox="14 0 146 100" aria-hidden="true">
+<defs>
+ <radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wA" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcEEFA"/></linearGradient>
+ <linearGradient id="wB" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#eef7fd"/><stop offset="1" stop-color="#c9e3f5"/></linearGradient>
+</defs>
+<circle cx="92" cy="58" r="58" fill="url(#halo)"/>
+<g stroke="#8ec5e8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+<path transform="translate(112 56) rotate(96)" d="M0 0C-12.0 -6 -31.2 -6 -40 0C-31.2 3.3 -12.0 3.3 0 0Z" fill="url(#wB)"/><path transform="translate(112 56) rotate(96)" d="M-4 -.5L-36.0 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(112 56) rotate(88)" d="M0 0C-13.8 -6 -35.9 -6 -46 0C-35.9 3.3 -13.8 3.3 0 0Z" fill="url(#wB)"/><path transform="translate(112 56) rotate(88)" d="M-4 -.5L-41.4 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(112 56) rotate(80)" d="M0 0C-14.4 -6 -37.4 -6 -48 0C-37.4 3.3 -14.4 3.3 0 0Z" fill="url(#wB)"/><path transform="translate(112 56) rotate(80)" d="M-4 -.5L-43.2 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(112 56) rotate(72)" d="M0 0C-13.8 -6 -35.9 -6 -46 0C-35.9 3.3 -13.8 3.3 0 0Z" fill="url(#wB)"/><path transform="translate(112 56) rotate(72)" d="M-4 -.5L-41.4 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(64 79) rotate(-14)" d="M0 0C-12.0 -6.5 -31.2 -6.5 -40 0C-31.2 3.6 -12.0 3.6 0 0Z" fill="#fff"/><path transform="translate(64 79) rotate(-14)" d="M-4 -.5L-36.0 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(64 79) rotate(-5)" d="M0 0C-13.2 -6.5 -34.3 -6.5 -44 0C-34.3 3.6 -13.2 3.6 0 0Z" fill="#fff"/><path transform="translate(64 79) rotate(-5)" d="M-4 -.5L-39.6 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(64 79) rotate(5)" d="M0 0C-13.2 -6.5 -34.3 -6.5 -44 0C-34.3 3.6 -13.2 3.6 0 0Z" fill="#fff"/><path transform="translate(64 79) rotate(5)" d="M-4 -.5L-39.6 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(64 79) rotate(14)" d="M0 0C-11.4 -6.5 -29.6 -6.5 -38 0C-29.6 3.6 -11.4 3.6 0 0Z" fill="#fff"/><path transform="translate(64 79) rotate(14)" d="M-4 -.5L-34.2 -.5" fill="none" stroke-width=".6" opacity=".6"/>
+<path d="M60 76C80 66 102 58 119 47C124 40 134 38 138 44C141 48 140 52 137 55C132 62 122 72 106 80C90 87 72 87 60 83Z" fill="#fff"/>
+<path transform="translate(104 62) rotate(78)" d="M0 0C-15.6 -7.5 -40.6 -7.5 -52 0C-40.6 4.1 -15.6 4.1 0 0Z" fill="url(#wA)"/><path transform="translate(104 62) rotate(78)" d="M-4 -.5L-46.8 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(104 62) rotate(66)" d="M0 0C-18.6 -7.5 -48.4 -7.5 -62 0C-48.4 4.1 -18.6 4.1 0 0Z" fill="url(#wA)"/><path transform="translate(104 62) rotate(66)" d="M-4 -.5L-55.8 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(104 62) rotate(55)" d="M0 0C-20.4 -7.5 -53.0 -7.5 -68 0C-53.0 4.1 -20.4 4.1 0 0Z" fill="url(#wA)"/><path transform="translate(104 62) rotate(55)" d="M-4 -.5L-61.2 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(104 62) rotate(44)" d="M0 0C-20.4 -7.5 -53.0 -7.5 -68 0C-53.0 4.1 -20.4 4.1 0 0Z" fill="url(#wA)"/><path transform="translate(104 62) rotate(44)" d="M-4 -.5L-61.2 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(104 62) rotate(34)" d="M0 0C-18.6 -7.5 -48.4 -7.5 -62 0C-48.4 4.1 -18.6 4.1 0 0Z" fill="url(#wA)"/><path transform="translate(104 62) rotate(34)" d="M-4 -.5L-55.8 -.5" fill="none" stroke-width=".6" opacity=".6"/><path transform="translate(104 62) rotate(25)" d="M0 0C-15.6 -7.5 -40.6 -7.5 -52 0C-40.6 4.1 -15.6 4.1 0 0Z" fill="url(#wA)"/><path transform="translate(104 62) rotate(25)" d="M-4 -.5L-46.8 -.5" fill="none" stroke-width=".6" opacity=".6"/>
+<path d="M82 63C90 53 104 48 116 51C118 57 114 63 108 65C105 69 99 69 96 66C92 69 86 68 82 63Z" fill="#fff" stroke-width=".9"/>
+</g>
+<path d="M138.5 47.5L148 50.5L138.5 53Z" fill="#d6b066"/>
+<circle cx="133" cy="46.5" r="1.6" fill="#24506e"/>
+<path d="M146 51C151 58 151 67 145 76" stroke="#7a9e55" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<g fill="#93bb6c"><ellipse cx="151.5" cy="58" rx="4.6" ry="1.8" transform="rotate(55 151.5 58)"/><ellipse cx="145" cy="62" rx="4.6" ry="1.8" transform="rotate(-35 145 62)"/><ellipse cx="153" cy="68" rx="4.6" ry="1.8" transform="rotate(75 153 68)"/><ellipse cx="144" cy="71" rx="4.2" ry="1.7" transform="rotate(-55 144 71)"/><ellipse cx="147.5" cy="80" rx="3.8" ry="1.6" transform="rotate(85 147.5 80)"/></g>
+<circle cx="149" cy="74" r="1.7" fill="#6f8f45"/>
+</svg>
+    <p class="kicker">Almuerzo en celebración del bautizo de</p>
+    <p class="name">Agustín Londoño</p>
+    <h1 class="thanks">Gracias por acompañarnos en este día tan especial</h1>
+    <div class="orn" aria-hidden="true"><i></i><svg width="14" height="18" viewBox="0 0 14 18"><path d="M5.5 0h3v5h5.5v3H8.5v10h-3V8H0V5h5.5z" fill="currentColor"/></svg><i></i></div>
+    <div class="how"><p>Cómo hacer tu pedido</p><ol class="steps">
+      <li>Elige tu plato fuerte.</li>
+      <li>Elige tu bebida, o marca «Sin bebida».</li>
+      <li>Escribe tu nombre al final y toca «Compartir» para enviar tu pedido, por ejemplo por WhatsApp.</li>
+    </ol></div>
+  </div>
+</header>
+
+<main>
+  <section class="band wrap" id="platos" aria-labelledby="h-platos">
+    <h2 id="h-platos">Platos fuertes</h2>
+    <p class="sub">Elige uno.</p>
+    <div id="platos-list"></div>
+  </section>
+  <section class="band wrap drinks" id="bebidas" aria-labelledby="h-bebidas">
+    <h2 id="h-bebidas">Bebidas</h2>
+    <p class="sub">Elige una, o «Sin bebida» al final de la lista.</p>
+    <div id="bebidas-list"></div>
+  </section>
+</main>
+
+<section id="final" aria-labelledby="h-final">
+  <div class="wrap">
+    <h2 id="h-final">Tu pedido</h2>
+    <div class="sum" id="sum"></div>
+    <form id="f" autocomplete="on">
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre" autocomplete="name">
+      <div class="actions">
+        <button class="btn share" id="share" type="submit" aria-disabled="true">Compartir pedido</button>
+        <a class="btn sec" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar por WhatsApp</a>
+        <button class="btn sec" id="copy" type="button" aria-disabled="true">Copiar texto</button>
+      </div>
+      <p id="msg" role="status"></p>
+      <pre id="preview" hidden></pre>
+    </form>
+  </div>
+</section>
+<footer><span>Agustín</span>Con cariño, gracias por celebrar con nosotros</footer>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <nav class="pills" aria-label="Ir a tu elección"><a class="pill" id="pillP" href="#platos">Elegir plato</a><a class="pill" id="pillB" href="#bebidas">Elegir bebida</a></nav>
+    <a class="go" href="#final">Ver pedido</a>
+  </div>
+</div>
+
+<script>
+{
+const ENS = {k:'Ensalada', o:['Ensalada de la casa','Vegetales a la parrilla']};
+const GUA = {k:'Guarnición', o:['Puré de papa criolla con parmesano','Papa al vapor con salsa de la casa','Papa americana con sour cream, cebollín y tocineta','Papas a la francesa','Cascos de papa','Patacones','Mazorcas Palogrande con salsa de parrilla y cebollín']};
+const SAB = {k:'Sabor', o:['Mora','Mango','Guanábana','Maracuyá','Fresa']};
+const HP = 'Ensalada de la casa: mix de lechugas, tomate cherry, cebolla dulce y vinagreta de albahaca.';
+const HF = 'Ensalada de la casa: mix de lechugas, tomate cherry, cebolla y vinagreta.';
+const SODA = 'Soda Bretaña saborizada.';
+const PLATOS = [
+ [
+  {n:'Sudado de pollo', d:'Pernil mixto con arroz blanco, papa y yuca sudadas. Ensalada de repollo con zanahoria, cilantro y limón.'},
+  {n:'Oreja sudada', d:'Oreja sudada con arroz blanco, papa y yuca cocida. Ensalada de repollo, zanahoria, cilantro y limón.'},
+  {n:'Mondongo junior', d:'Medio mondongo tradicional con arroz, banano, aguacate, picadillo de tomate, cebolla y cilantro, y arepa.'},
+  {n:'Frijoles bostonianos', d:'Frijoles bañados en cerveza y panela, con trozos de carne de cerdo, salchicha ranchera y tocineta. Con arroz, aguacate, maduro y arepa.'},
+  {n:'Hígado encebollado', d:'Hígado preparado con toda la tradición de la región, servido con arroz, papa cocida, ensalada y arepa.'},
+  {n:'Cazuela de frijoles', d:'Frijoles antioqueños con trocitos de maduro, carne desmechada, chicharrón picado, viruta de papa y aguacate picado. Con arroz y arepa.'},
+  {n:'Fiambre', d:'Plato típico antioqueño en hoja de bijao: carne molida, chicharrón, huevo, papa, plátano maduro, arroz blanco y cebolla.'},
+  {n:'Mondongo campesino', d:'Mondongo colombiano tradicional con arroz, banano, aguacate, picadillo de tomate, cebolla y cilantro, y arepa.'}
+ ],[
+  {n:'Cañón de cerdo en salsa', d:'Corte de cerdo bañado en salsa de frutos rojos o de uchuva. Incluye ensalada y guarnición a elección.', opts:[{k:'Salsa', o:['Frutos rojos','Uchuva']},ENS,GUA], hint:HP},
+  {n:'Punta de anca de cerdo 300 gr', d:'Corte mariposa. Incluye ensalada y guarnición a elección.', opts:[ENS,GUA], hint:HP},
+  {n:'Pollo a la parrilla 300 gr', d:'Pechuga de pollo abierta. Incluye ensalada y guarnición a elección.', opts:[ENS,GUA], hint:HP}
+ ],[
+  {n:'Trucha al limón', d:'Trucha completa abierta, a la parrilla con limón. Incluye ensalada y guarnición a elección.', opts:[ENS,GUA], hint:HF},
+  {n:'Trucha al ajillo', d:'Trucha completa abierta, a la parrilla con ajo. Incluye ensalada y guarnición a elección.', opts:[ENS,GUA], hint:HF}
+ ],[
+  {n:'Ensalada Palogrande', d:'Tomate, cebolla caramelizada, aguacate, champiñones, maíz tierno, pepinillos agridulces, zanahoria y vinagreta.'},
+  {n:'Ensalada Cobb', d:'Variedad de lechugas, pollo a la parrilla, huevo cocido, aguacate, tomate, tocineta y apio.'},
+  {n:'Chuzo de pollo', d:'Chuzo de pollo con tocineta, acompañado de papas, ensalada y arepa.', opts:[{k:'Papas', o:['Papas a la francesa','Cascos de papa']}]}
+ ]
+];
+const BEBIDAS = [
+ [
+  {n:'Jugo natural en agua', d:'Mora, mango, guanábana, maracuyá o fresa.', opts:[SAB]},
+  {n:'Jugo natural en leche', d:'Mora, mango, guanábana, maracuyá o fresa.', opts:[SAB]},
+  {n:'Jugo de mandarina'},{n:'Jugo de naranja'},{n:'Guandolo'},{n:'Jarra de guandolo'},{n:'Agua de Jamaica'},
+  {n:'Limonada natural'},{n:'Jarra de limonada natural'},{n:'Limonada de coco'},{n:'Limonada de hierbabuena'},
+  {n:'Limonada cerezada'},{n:'Limonada de verano'},{n:'Limonada de Red Bull'}
+ ],[
+  {n:'Soda de frutos rojos', d:SODA},{n:'Soda de maracuyá', d:SODA},{n:'Soda de flor de Jamaica', d:SODA},
+  {n:'Soda de lychee y hierbabuena', d:SODA},{n:'Soda de sandía', d:SODA},{n:'Soda de piña y hierbabuena', d:SODA}
+ ],[
+  {n:'Sin bebida', d:'No deseo bebida.', none:true}
+ ]
+];
+const DATA = {p:PLATOS.flat(), b:BEBIDAS.flat()};
+const S = {p:{id:null, o:{}}, b:{id:null, o:{}}};
+const $ = id => document.getElementById(id);
+
+const cardHTML = (k, it, i) => `
+ <div class="card${it.none?' none':''}" id="${k}-${i}" data-k="${k}" data-i="${i}">
+  <button class="pick" type="button" role="radio" aria-checked="false">
+   <span class="dot" aria-hidden="true"></span>
+   <span><span class="nm">${it.n}</span>${it.d?`<span class="desc">${it.d}</span>`:''}</span>
+  </button>
+  ${it.opts?`<div class="opts">${it.opts.map((g,gi)=>`
+   <div class="opt"><b data-g="${gi}">Elige ${g.k.toLowerCase()}</b>
+    <div class="chips">${g.o.map(v=>`<button type="button" class="chip" data-g="${gi}" aria-pressed="false">${v}</button>`).join('')}</div>
+    ${g===ENS&&it.hint?`<div class="hint">${it.hint}</div>`:''}
+   </div>`).join('')}</div>`:''}
+ </div>`;
+
+const build = (k, groups) => { let i = 0; return groups.map(g => `<div class="group" role="radiogroup">${g.map(it => cardHTML(k, it, i++)).join('')}</div>`).join(''); };
+$('platos-list').innerHTML = build('p', PLATOS);
+$('bebidas-list').innerHTML = build('b', BEBIDAS);
+
+const done = k => { const s = S[k]; if(s.id === null) return false; return (DATA[k][s.id].opts||[]).every((g,gi) => s.o[gi]); };
+const optText = k => { const s = S[k], it = DATA[k][s.id]; return (it.opts||[]).filter((g,gi)=>s.o[gi]).map(g=>`${g.k}: ${s.o[it.opts.indexOf(g)]}`).join(' · '); };
+
+const textOf = () => {
+  const P = DATA.p[S.p.id], B = DATA.b[S.b.id];
+  const L = ['*Pedido · Almuerzo bautizo de Agustín Londoño*', `Nombre: ${$('nombre').value.trim()}`, '', `Plato: ${P.n}`];
+  (P.opts||[]).forEach((g,gi) => L.push(`  • ${g.k}: ${S.p.o[gi]}`));
+  L.push(`Bebida: ${B.n}`);
+  (B.opts||[]).forEach((g,gi) => L.push(`  • ${g.k}: ${S.b.o[gi]}`));
+  return L.join('\n');
+};
+
+const missing = () => {
+  const m = [];
+  if(S.p.id === null) m.push('elegir un plato'); else if(!done('p')) m.push('completar las opciones del plato');
+  if(S.b.id === null) m.push('elegir una bebida o «Sin bebida»'); else if(!done('b')) m.push('elegir el sabor del jugo');
+  if(!$('nombre').value.trim()) m.push('escribir tu nombre');
+  return m;
+};
+
+const sumRow = (label, k, anchor) => {
+  const s = S[k];
+  if(s.id === null) return `<div class="row"><span>${label}</span><span class="empty">Sin elegir</span><a href="#${anchor}">Elegir</a></div>`;
+  const it = DATA[k][s.id], o = optText(k);
+  const pend = done(k) ? '' : `<small class="warn">Falta elegir ${(it.opts||[]).filter((g,gi)=>!s.o[gi]).map(g=>g.k.toLowerCase()).join(' y ')}</small>`;
+  return `<div class="row"><span>${label}</span><span><strong>${it.n}</strong>${o?`<small>${o}</small>`:''}${pend}</span><a href="#${k}-${s.id}">Cambiar</a></div>`;
+};
+
+const say = (t, err) => { $('msg').textContent = t; $('msg').classList.toggle('err', !!err); };
+
+let wasDone = false;
+const update = () => {
+  for(const k of ['p','b']){
+    document.querySelectorAll(`.card[data-k=${k}]`).forEach(c => {
+      const on = +c.dataset.i === S[k].id;
+      c.classList.toggle('sel', on);
+      c.querySelector('.pick').setAttribute('aria-checked', on);
+      c.querySelectorAll('.chip').forEach(ch => ch.setAttribute('aria-pressed', on && S[k].o[ch.dataset.g] === ch.textContent));
+      c.querySelectorAll('.opt b').forEach(b => b.classList.toggle('miss', on && !S[k].o[b.dataset.g]));
+    });
+  }
+  const pill = (el, k, label, sec, word) => {
+    const s = S[k], ok = done(k);
+    const sp = document.createElement('span');
+    sp.textContent = s.id === null ? label : (ok ? word : 'Completar');
+    el.title = s.id === null ? label : DATA[k][s.id].n;
+    el.replaceChildren(sp);
+    el.href = s.id === null ? '#' + sec : '#' + k + '-' + s.id;
+    el.classList.toggle('ok', ok); el.classList.toggle('part', s.id !== null && !ok);
+  };
+  pill($('pillP'), 'p', 'Elegir plato', 'platos', 'Plato');
+  pill($('pillB'), 'b', 'Elegir bebida', 'bebidas', 'Bebida');
+  $('sum').innerHTML = sumRow('Plato','p','platos') + sumRow('Bebida','b','bebidas');
+  const ok = !missing().length;
+  ['share','wa','copy'].forEach(id => $(id).setAttribute('aria-disabled', !ok));
+  if(ok){ const t = textOf(); $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t); $('preview').textContent = t; $('preview').hidden = false; }
+  else { $('wa').href = '#'; $('preview').hidden = true; }
+  const both = done('p') && done('b');
+  if(both && !wasDone){ $('final').scrollIntoView({block:'start'}); setTimeout(() => $('nombre').focus({preventScroll:true}), 500); }
+  wasDone = both;
+};
+
+document.addEventListener('click', e => {
+  const card = e.target.closest('.card'); if(!card) return;
+  const k = card.dataset.k, i = +card.dataset.i, chip = e.target.closest('.chip');
+  if(chip){ if(S[k].id !== i) S[k] = {id:i, o:{}}; S[k].o[chip.dataset.g] = chip.textContent; update(); return; }
+  if(e.target.closest('.pick') && S[k].id !== i){ S[k] = {id:i, o:{}}; update(); }
+});
+
+$('nombre').addEventListener('input', () => { say(''); update(); });
+
+const blocked = () => { const m = missing(); if(m.length){ say('Para compartir te falta: ' + m.join(', ') + '.', true); if(m.length === 1 && m[0] === 'escribir tu nombre') $('nombre').focus(); return true; } return false; };
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  if(blocked()) return;
+  const t = textOf();
+  if(navigator.share){
+    try { await navigator.share({text:t}); say('¡Listo! Gracias por enviar tu pedido.'); return; }
+    catch(err){ if(err && err.name === 'AbortError') return; }
+  }
+  const w = window.open($('wa').href, '_blank');
+  if(!w) location.href = $('wa').href;
+  say('Abriendo WhatsApp con tu pedido…');
+});
+
+$('wa').addEventListener('click', e => { if(blocked()){ e.preventDefault(); return; } say('Abriendo WhatsApp con tu pedido…'); });
+
+$('copy').addEventListener('click', async () => {
+  if(blocked()) return;
+  try { await navigator.clipboard.writeText(textOf()); say('Texto copiado. Pégalo donde quieras compartirlo.'); }
+  catch(err){
+    const r = document.createRange(); r.selectNodeContents($('preview'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    say('Selecciona y copia el texto del recuadro.');
+  }
+});
+
+const io = new IntersectionObserver(es => es.forEach(en => $('bar').classList.toggle('hide', en.isIntersecting)), {threshold:.15});
+io.observe($('final'));
+update();
+}
+</script>
+</body>
+</html>
